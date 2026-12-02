@@ -1,0 +1,38 @@
+{
+  "name": "tvmundo-pc",
+  "version": "1.0.0",
+  "description": "TV Mundo para PC: canais generalistas em direto de todos os países",
+  "main": "main.js",
+  "author": "TV Mundo",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.17"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "pt.tvmundo.pc",
+    "productName": "TV Mundo",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "data.js",
+      "node_modules/hls.js/dist/hls.min.js"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "TVMundo-portable.exe"
+    }
+  }
+}

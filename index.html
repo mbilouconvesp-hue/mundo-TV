@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https: http: data: blob:; media-src * blob: data:; connect-src *; img-src * data:" />
+  <title>TV Mundo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="countries-pane">
+      <header class="brand">📺 TV Mundo</header>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Procurar país ou canal…" autocomplete="off" />
+      </div>
+      <ul id="countries" class="list"></ul>
+      <footer class="pane-footer">
+        <button id="refresh" title="Descarregar a lista outra vez">↻ Atualizar lista</button>
+        <div class="muted small">Lista: iptv-org (comunitária) · só canais generalistas</div>
+      </footer>
+    </aside>
+
+    <section id="channels-pane">
+      <header id="channels-title" class="pane-title">Escolhe um país</header>
+      <ul id="channels" class="list"></ul>
+    </section>
+
+    <main id="player-pane">
+      <div id="video-wrap">
+        <video id="video" controls autoplay></video>
+        <div id="overlay" class="overlay">Escolhe um canal para começar.</div>
+      </div>
+      <div id="now">
+        <div class="now-head">
+          <h2 id="now-title"></h2>
+          <div class="now-actions">
+            <button id="fav-btn" class="hidden" title="Favorito">♡</button>
+            <button id="fs-btn" class="hidden" title="Ecrã inteiro (F)">⛶ Ecrã inteiro</button>
+            <button id="site-btn" class="hidden">Site oficial</button>
+          </div>
+        </div>
+        <div id="status" class="muted"></div>
+        <ul id="sources" class="sources"></ul>
+      </div>
+    </main>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div id="loading-text">A descarregar a lista de canais…</div>
+  </div>
+
+  <script src="node_modules/hls.js/dist/hls.min.js"></script>
+  <script src="data.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
